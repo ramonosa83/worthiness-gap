@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Worthiness Gap — A Masterclass with Ramon Osa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+html,body{margin:0;padding:0;background:#17110b;}
+
+#cte-wg {
+  --bg: #17110b;
+  --bg2: #1e160d;
+  --card: #221a10;
+  --gold: #cda45e;
+  --gold-bright: #e6c485;
+  --cream: #f3ece0;
+  --cream-dim: #d6c8af;
+  --muted: #a8987c;
+  --line: rgba(205,164,94,0.18);
+  --line-strong: rgba(205,164,94,0.4);
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#cte-wg * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#cte-wg .glow-layer { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+#cte-wg .glow { position: absolute; border-radius: 50%; filter: blur(80px); }
+#cte-wg .glow-1 { top: -180px; left: 50%; transform: translateX(-50%); width: 700px; height: 500px; background: radial-gradient(circle, rgba(205,164,94,0.22), transparent 70%); }
+#cte-wg .glow-2 { top: 1500px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(180,110,60,0.12), transparent 70%); }
+#cte-wg .glow-3 { bottom: 300px; left: -220px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(205,164,94,0.10), transparent 70%); }
+
+#cte-wg .wrap { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+#cte-wg .narrow { max-width: 740px; }
+
+#cte-wg h1, #cte-wg h2, #cte-wg h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+#cte-wg h1 { font-size: clamp(38px, 6vw, 68px); }
+#cte-wg h2 { font-size: clamp(29px, 4.4vw, 46px); }
+#cte-wg h3 { font-size: clamp(20px, 2.5vw, 26px); }
+#cte-wg em { font-style: italic; color: var(--gold-bright); }
+#cte-wg .eyebrow { font-weight: 600; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+
+#cte-wg section { position: relative; padding: 88px 0; }
+#cte-wg .alt { background: var(--bg2); }
+#cte-wg .rule { width: 56px; height: 1px; background: var(--line-strong); margin: 24px 0; }
+#cte-wg .center { text-align: center; }
+#cte-wg .center .rule { margin-left: auto; margin-right: auto; }
+
+#cte-wg .hero { padding: 116px 0 92px; text-align: center; }
+#cte-wg .hero h1 { margin: 22px auto 0; max-width: 18ch; }
+#cte-wg .hero .sub { margin: 26px auto 0; max-width: 58ch; font-size: 20px; color: var(--cream-dim); }
+
+#cte-wg .cta { display: inline-block; font-family: 'Hanken Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: #1a1308; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); padding: 18px 42px; border-radius: 50px; text-decoration: none; box-shadow: 0 10px 30px rgba(205,164,94,0.28); transition: transform .25s ease, box-shadow .25s ease; }
+#cte-wg .cta:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(205,164,94,0.42); }
+#cte-wg .micro { margin-top: 16px; font-size: 14.5px; letter-spacing: 0.04em; color: var(--muted); }
+#cte-wg .micro b { color: var(--cream-dim); font-weight: 600; }
+
+#cte-wg .stack p { margin-top: 18px; color: var(--cream-dim); }
+#cte-wg .stack p.big { font-size: 23px; color: var(--cream); font-family: 'Fraunces', serif; font-style: italic; }
+
+#cte-wg .pull { margin: 8px auto; max-width: 720px; padding: 8px 0 8px 30px; border-left: 2px solid var(--gold); }
+#cte-wg .pull q { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(23px, 3.2vw, 33px); line-height: 1.3; color: var(--cream); quotes: none; }
+
+#cte-wg .learn { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 46px; }
+#cte-wg .item { padding: 26px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+#cte-wg .item .mk { font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: var(--gold); }
+#cte-wg .item p { margin-top: 10px; color: var(--cream-dim); font-size: 16.5px; }
+
+#cte-wg .who p { margin-top: 18px; color: var(--cream-dim); }
+
+#cte-wg .about { max-width: 720px; }
+#cte-wg .about p { margin-top: 18px; color: var(--cream-dim); }
+
+#cte-wg .offer { text-align: center; }
+#cte-wg .offer .price { font-family: 'Fraunces', serif; font-size: 56px; color: var(--gold-bright); margin: 6px 0; }
+#cte-wg .offer .incl { margin: 22px auto 30px; max-width: 440px; text-align: left; }
+#cte-wg .offer .incl .r { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; color: var(--cream-dim); font-size: 16.5px; }
+#cte-wg .offer .incl .r::before { content: '✦'; color: var(--gold); font-family: 'Fraunces', serif; }
+
+#cte-wg .faq { margin-top: 40px; }
+#cte-wg .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+#cte-wg .faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-family: 'Fraunces', serif; font-size: 20px; color: var(--cream); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+#cte-wg .faq summary::-webkit-details-marker { display: none; }
+#cte-wg .faq summary::after { content: '+'; color: var(--gold); font-size: 24px; transition: transform .3s ease; }
+#cte-wg .faq details[open] summary::after { transform: rotate(45deg); }
+#cte-wg .faq .ans { padding: 0 0 20px; color: var(--cream-dim); font-size: 16.5px; max-width: 64ch; }
+
+#cte-wg .foot { padding: 48px 0 56px; text-align: center; border-top: 1px solid var(--line); }
+#cte-wg .foot p { font-size: 14px; color: var(--muted); letter-spacing: 0.03em; }
+
+@keyframes wgRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+#cte-wg .rise { opacity: 0; animation: wgRise 0.9s cubic-bezier(.2,.7,.2,1) forwards; }
+#cte-wg .d1{animation-delay:.05s}#cte-wg .d2{animation-delay:.18s}#cte-wg .d3{animation-delay:.31s}#cte-wg .d4{animation-delay:.44s}#cte-wg .d5{animation-delay:.57s}
+
+@media (max-width: 720px) {
+  #cte-wg { font-size: 17px; }
+  #cte-wg section { padding: 60px 0; }
+  #cte-wg .hero { padding: 76px 0 60px; }
+  #cte-wg .learn { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="cte-wg">
+  <div class="glow-layer">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow rise d1">On-Demand Masterclass · Creating Through Energy</p>
+      <h1 class="rise d2">You can manifest the parking spot. So why not the <em>$20,000?</em></h1>
+      <p class="sub rise d3">The Worthiness Gap is a 90-minute masterclass on the one thing quietly standing between you and the bigger life you keep almost reaching — and why it was never a mindset problem.</p>
+      <div class="rise d4" style="margin-top:34px">
+        <a class="cta" href="REPLACE_WITH_WORTHINESS_CHECKOUT">Get Instant Access — $97</a>
+        <p class="micro">Watch instantly · <b>lifetime access</b> · 90 minutes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PATTERN -->
+  <section class="alt">
+    <div class="wrap narrow">
+      <p class="eyebrow">The pattern you can't explain</p>
+      <div class="rule"></div>
+      <h2>The small things come easily. The big ones never quite land.</h2>
+      <div class="stack">
+        <p>The parking spot opens up right when you need it. The unexpected check arrives. The perfect table, the lucky timing, the little wins — those you can do in your sleep.</p>
+        <p>But the big things? The income. The visibility. The relationship. The next level you've been circling for years — those stay just out of reach. And you've <em>done</em> the work. The books, the affirmations, the vision boards, the journaling.</p>
+        <p class="big">And underneath all of it, there's a quiet voice that says: "...but not for someone like me."</p>
+        <p>That voice has a name. It's the Worthiness Gap.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE REFRAME -->
+  <section>
+    <div class="wrap narrow">
+      <p class="eyebrow">What's actually happening</p>
+      <div class="rule"></div>
+      <h2>The gap isn't between you and your goal. It's between you and the version of you who's <em>allowed</em> to have it.</h2>
+      <div class="stack">
+        <p>Here's what almost no one tells you: the ceiling you keep hitting doesn't live in your beliefs. It lives in your nervous system. On some level, your body doesn't feel <em>safe</em> having the thing you say you want — so it quietly protects you from it. It pulls you back, every time, to the level it knows.</p>
+        <p>That's why mindset work hasn't closed the gap. You can't think your way past a survival pattern. You can't affirm your way into feeling worthy of something your body is braced against.</p>
+        <p class="big">The work isn't louder belief. It's teaching your body it's safe to receive.</p>
+      </div>
+      <div class="pull" style="margin-top:36px">
+        <q>You can't receive what you still believe you deserve to be punished for.</q>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU'LL DISCOVER -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Inside the masterclass</p>
+        <div class="rule"></div>
+        <h2>What you'll walk away with</h2>
+      </div>
+      <div class="learn">
+        <div class="item">
+          <span class="mk">i.</span>
+          <p>Why you can manifest small things effortlessly but big things stay stuck — and what that gap is actually telling you about your nervous system.</p>
+        </div>
+        <div class="item">
+          <span class="mk">ii.</span>
+          <p>The two hidden patterns that block receiving — grasping ("I'll force it into existence") and shrinking ("not for me") — and why they're really the same wound.</p>
+        </div>
+        <div class="item">
+          <span class="mk">iii.</span>
+          <p>The nervous-system reason affirmations, vision boards, and mindset work stop working past a certain ceiling — no matter how disciplined you are.</p>
+        </div>
+        <div class="item">
+          <span class="mk">iv.</span>
+          <p>A guided writing exercise to begin clearing the guilt and shame sitting underneath the gap — the part that keeps it locked in place.</p>
+        </div>
+        <div class="item">
+          <span class="mk">v.</span>
+          <p>What "Presence" — the actual state of receiving — feels like in your body, so you can recognize it and return to it on your own.</p>
+        </div>
+        <div class="item">
+          <span class="mk">vi.</span>
+          <p>Two live guided meditations to take the work out of your head and into your nervous system, where the real shift happens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section>
+    <div class="wrap narrow who center">
+      <p class="eyebrow">Who this is for</p>
+      <div class="rule"></div>
+      <h2>For the high-functioning, self-aware ones</h2>
+      <p>You're successful by most measures. You understand this work — you've probably taught pieces of it to friends. And yet there's a ceiling you can't quite name, a version of your life that stays just out of reach no matter how much you grow. If you're done collecting more information and ready to find the thing underneath it all — this is for you.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="alt">
+    <div class="wrap about">
+      <p class="eyebrow">Who's teaching it</p>
+      <div class="rule"></div>
+      <h2>Hey — I'm Ramon.</h2>
+      <p>I've spent years obsessed with the gap between people who understand this work and the ones who actually <em>live</em> it. What I found is that the difference was never mindset, or discipline, or wanting it badly enough. It was the nervous system.</p>
+      <p>So I built a way of working that blends the consciousness work you already love — Neville, Dispenza, Bashar, Abraham — with the body-based science of how patterns actually change. The Worthiness Gap is one of the clearest, most-felt versions of that work I've ever taught. Ninety minutes that tend to land differently than anything else you've tried.</p>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="offer">
+    <div class="wrap narrow">
+      <p class="eyebrow">Get instant access</p>
+      <div class="rule" style="margin-left:auto;margin-right:auto"></div>
+      <h2>The Worthiness Gap</h2>
+      <p class="price">$97</p>
+      <div class="incl">
+        <div class="r">The full 90-minute masterclass recording</div>
+        <div class="r">Two guided meditations built into the class</div>
+        <div class="r">The live writing exercise to clear the gap</div>
+        <div class="r">Watch instantly · lifetime access · yours to revisit anytime</div>
+      </div>
+      <a class="cta" href="REPLACE_WITH_WORTHINESS_CHECKOUT">Get Instant Access — $97</a>
+      <p class="micro">Instant access · watch on any device</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt">
+    <div class="wrap narrow">
+      <div class="center">
+        <p class="eyebrow">Before you start</p>
+        <div class="rule"></div>
+        <h2>Quick answers</h2>
+      </div>
+      <div class="faq">
+        <details><summary>How do I watch it?</summary><div class="ans">The moment you get access, you'll receive login details by email. You can watch the full masterclass on any device, anytime — it's yours for life.</div></details>
+        <details><summary>How long is it?</summary><div class="ans">About 90 minutes — real teaching plus two guided meditations and a writing exercise. Set aside a quiet stretch where you won't be interrupted; this isn't background-noise content.</div></details>
+        <details><summary>What do I need?</summary><div class="ans">A journal, a pen, and a quiet space. We do embodied practices, not just listening — having privacy and something to write with matters.</div></details>
+        <details><summary>What if I'm new to this kind of work?</summary><div class="ans">You're welcome exactly as you are. The class doesn't assume you've done any of this before — it just asks you to be willing to feel something.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="wrap"><p>© Creating Through Energy · The Worthiness Gap</p></div>
+  </div>
+</div>
+</body>
+</html>
